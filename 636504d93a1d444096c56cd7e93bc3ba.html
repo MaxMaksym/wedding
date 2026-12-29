@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /636504d93a1d444096c56cd7e93bc3ba/
+guest_code: "636504d93a1d444096c56cd7e93bc3ba"
+greeting: "Дорога Катерино!"
+---
+{% capture original %}{% include_relative index.html %}{% endcapture %}
+{% capture rsvp %}{% include_relative rsvp.inc %}{% endcapture %}
+{% assign old = '<p>Будемо вдячні, якщо ви підтвердите свою присутність особисто Поліні або Максиму</p>' %}
+{% assign deadline = '<div class="deadline">до 5 травня 2027 року</div>' %}
+{{ original | replace: 'Дорогі наші гості!', page.greeting | remove: deadline | replace: old, rsvp | replace: '<head>', '<head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">' }}
